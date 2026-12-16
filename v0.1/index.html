@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>spatial v0.1</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 60em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<nav style="border-bottom: 1px solid; margin-bottom: 2em;"><p>Version v0.1 of the <code>spatial</code> Zarr convention · <a href="../">all versions</a> · <a href="README.md">README.md</a> · <a href="schema.json">schema.json</a></p></nav>
+<h1 id="spatial-convention">Spatial Convention</h1>
+<ul>
+<li><strong>UUID</strong>: 689b58e2-cf7b-45e0-9fff-9cfc0883d6b4</li>
+<li><strong>Name</strong>: "spatial"</li>
+<li><strong>Schema URL</strong>: "<a
+href="https://raw.githubusercontent.com/zarr-conventions/spatial/refs/tags/v0.1/schema.json">https://raw.githubusercontent.com/zarr-conventions/spatial/refs/tags/v0.1/schema.json</a>"</li>
+<li><strong>Spec URL</strong>: "<a
+href="https://github.com/zarr-conventions/spatial/blob/v0.1/README.md">https://github.com/zarr-conventions/spatial/blob/v0.1/README.md</a>"</li>
+<li><strong>Scope</strong>: Array, Group</li>
+<li><strong>Extension Maturity Classification</strong>: Pilot</li>
+<li><strong>Owner</strong>: @maxrjones, @emmanuelmathot,
+@kylebarron</li>
+</ul>
+<h2 id="description">Description</h2>
+<p>This Zarr Convention defines metadata for describing the relationship
+between array indices and spatial coordinates. All properties use the
+<code>spatial:</code> namespace prefix. Properties are placed at the
+root <code>attributes</code> level following the <a
+href="https://github.com/zarr-conventions/zarr-conventions-spec">Zarr
+Conventions Specification</a> except as described below with
+<code>multiscales</code>.</p>
+<h3 id="scope">Scope</h3>
+<p>The <code>spatial</code> convention describes the <strong>two
+horizontal (X/Y) spatial axes only</strong>. Arrays may have additional
+dimensions (bands, time, depth/Z, etc.); the <code>spatial</code>
+properties simply identify and describe the two X/Y axes of such arrays.
+Any non-X/Y axis is out of scope for this convention and is expected to
+be described by another convention (e.g., CF coordinate variables for
+Z/time, or a future n-dimensional coordinate convention).</p>
+<p>This convention is designed to be composable with other
+conventions:</p>
+<ul>
+<li>Combine with the <a
+href="https://github.com/zarr-conventions/proj"><code>proj</code></a>
+convention to add coordinate reference system (CRS) information for
+geospatial data</li>
+<li>Combine with the <a
+href="https://github.com/zarr-conventions/multiscales"><code>multiscales</code></a>
+convention to define spatial properties at different resolution
+levels</li>
+<li>Use standalone for non-geospatial data that has spatial
+relationships (e.g., microscopy, medical imaging)</li>
+</ul>
+<p>Examples:</p>
+<ul>
+<li><a href="examples/proj.json">Composition with
+<code>proj</code></a></li>
+<li><a href="examples/multiscales.json">Composition with
+<code>multiscales</code></a></li>
+</ul>
+<h2 id="motivation">Motivation</h2>
+<ul>
+<li><strong>Modular design</strong>: Separates spatial coordinate
+information from CRS definitions, allowing each to be used
+independently</li>
+<li><strong>Broad applicability</strong>: Useful for both geospatial and
+non-geospatial data with spatial relationships</li>
+<li><strong>Simplicity</strong>: No complex inheritance or override
+mechanisms needed</li>
+<li><strong>Interoperability</strong>: Compatible with existing
+geospatial tools (GDAL, rasterio) when composed with CRS
+information</li>
+<li><strong>Composability</strong>: Can extend other conventions like <a
+href="https://github.com/zarr-conventions/multiscales"><code>multiscales</code></a>
+with spatial-specific properties</li>
+</ul>
+<h2 id="convention-registration">Convention Registration</h2>
+<p>The convention must be registered in
+<code>zarr_conventions</code>:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;zarr_conventions&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;schema_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://raw.githubusercontent.com/zarr-conventions/spatial/refs/tags/v0.1/schema.json&quot;</span><span class="fu">,</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;spec_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://github.com/zarr-conventions/spatial/blob/v0.1/README.md&quot;</span><span class="fu">,</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;uuid&quot;</span><span class="fu">:</span> <span class="st">&quot;689b58e2-cf7b-45e0-9fff-9cfc0883d6b4&quot;</span><span class="fu">,</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;spatial&quot;</span><span class="fu">,</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;description&quot;</span><span class="fu">:</span> <span class="st">&quot;Spatial coordinate information&quot;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<h2 id="applicable-to">Applicable To</h2>
+<p>This convention can be used with these parts of the Zarr
+hierarchy:</p>
+<ul class="task-list">
+<li><label><input type="checkbox" disabled="" checked="" />Group</label></li>
+<li><label><input type="checkbox" disabled="" checked="" />Array</label></li>
+</ul>
+<h2 id="properties">Properties</h2>
+<p>All properties use the <code>spatial:</code> namespace prefix and are
+placed at the root <code>attributes</code> level. When composed with <a
+href="https://github.com/zarr-conventions/multiscales"><code>multiscales</code></a>,
+<code>spatial:transform</code> and <code>spatial:shape</code> may
+additionally be placed inside each <code>layout</code> item to specify
+values per resolution level (see <a
+href="#usage-with-multiscales-convention">Usage with
+<code>multiscales</code> convention</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+<th>Required</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>spatial:dimensions</strong></td>
+<td><code>string[2]</code></td>
+<td>Names of the two X/Y spatial dimensions (e.g., ["y", "x"])</td>
+<td>On arrays</td>
+<td><a href="#spatialdimensions">spatial:dimensions</a></td>
+</tr>
+<tr>
+<td><strong>spatial:bbox</strong></td>
+<td><code>number[4]</code></td>
+<td>2D bounding box [xmin, ymin, xmax, ymax]</td>
+<td>No</td>
+<td><a href="#spatialbbox">spatial:bbox</a></td>
+</tr>
+<tr>
+<td><strong>spatial:transform_type</strong></td>
+<td><code>string</code></td>
+<td>Type of coordinate transformation (default: "affine")</td>
+<td>No</td>
+<td><a href="#spatialtransform_type">spatial:transform_type</a></td>
+</tr>
+<tr>
+<td><strong>spatial:transform</strong></td>
+<td><code>number[6]</code></td>
+<td>2D affine transformation coefficients</td>
+<td>Conditional</td>
+<td><a href="#spatialtransform">spatial:transform</a></td>
+</tr>
+<tr>
+<td><strong>spatial:shape</strong></td>
+<td><code>integer[2]</code></td>
+<td>Shape of the two spatial dimensions [height, width]</td>
+<td>No</td>
+<td><a href="#spatialshape">spatial:shape</a></td>
+</tr>
+<tr>
+<td><strong>spatial:registration</strong></td>
+<td><code>string</code></td>
+<td>Grid cell registration (i.e., raster space) type (default:
+"pixel")</td>
+<td>No</td>
+<td><a href="#spatialregistration">spatial:registration</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="additional-properties">Additional Properties</h3>
+<p>Additional properties are allowed.</p>
+<h3 id="spatialdimensions">spatial:dimensions</h3>
+<p>Names of the array dimensions that have spatial coordinates.</p>
+<ul>
+<li><strong>Type</strong>: <code>string[2]</code></li>
+<li><strong>Required</strong>: Yes on arrays; optional on groups (where
+it acts as a default for child arrays).</li>
+</ul>
+<p>Identifies which of the array's dimensions correspond to spatial
+axes. This is particularly useful when arrays have non-spatial
+dimensions as well (e.g., time, bands).</p>
+<p>Each entry in <code>spatial:dimensions</code> MUST match one of the
+names declared in the array's <a
+href="https://github.com/zarr-developers/zarr-specs/blob/main/docs/v3/core/index.rst#dimension_names"><code>dimension_names</code></a>
+metadata field (a top-level field of the Zarr V3 array metadata, not an
+attribute). Arrays using this convention MUST therefore declare
+<code>dimension_names</code>.</p>
+<p>The list in <code>spatial:dimensions</code> itself is <strong>ordered
+by axis role</strong>: the first entry names the dimension carrying the
+logical Y axis; the second entry names the dimension carrying the
+logical X axis. This ordering is what allows
+<code>spatial:transform</code> (and other consumers using
+<code>(x, y)</code> semantics) to resolve which array dimension is X and
+which is Y automatically without fragile parsing of the strings.</p>
+<p>For 2D spatial data, provide 2 entries, e.g. <code>["y", "x"]</code>
+or <code>["lat", "lon"]</code>. The corresponding array may store these
+dimensions in any order; for example, an array with
+<code>dimension_names = ["time", "lon", "lat"]</code> and
+<code>spatial:dimensions = ["lat", "lon"]</code> declares that
+<code>"lat"</code> is the Y axis (at array position 2) and
+<code>"lon"</code> is the X axis (at array position 1). The remaining
+<code>"time"</code> dimension (at array position 0) is a non-spatial
+axis and is not described by this convention.</p>
+<p>The convention does not constrain the physical axis order of the
+array. A reader locates each spatial axis in the array by looking up its
+name in <code>dimension_names</code>.</p>
+<h3 id="spatialbbox">spatial:bbox</h3>
+<p>Bounding box in coordinate space</p>
+<ul>
+<li><strong>Type</strong>: <code>number[4]</code></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<p>Bounding box of the X/Y spatial extent in the coordinate space:
+<code>[xmin, ymin, xmax, ymax]</code> (exactly 4 elements).</p>
+<p>The coordinates represent the minimum and maximum values along the X
+and Y axes. The interpretation of these coordinates depends on any
+associated coordinate reference system (e.g., from the <a
+href="https://github.com/zarr-conventions/proj"><code>proj</code></a>
+convention) or can represent abstract spatial units.</p>
+<h3 id="spatialtransform_type">spatial:transform_type</h3>
+<p>Type of coordinate transformation</p>
+<ul>
+<li><strong>Type</strong>: <code>string</code></li>
+<li><strong>Required</strong>: No</li>
+<li><strong>Default</strong>: <code>"affine"</code></li>
+</ul>
+<p>Specifies the type of transformation used to map array indices to
+spatial coordinates. This property enables support for various
+transformation models.</p>
+<p><strong>Currently defined types:</strong></p>
+<ul>
+<li><code>"affine"</code>: Affine transformation using
+<code>spatial:transform</code> coefficients (default if omitted)</li>
+</ul>
+<p><strong>Future extensibility</strong>: Additional transform types may
+be defined in future versions of this convention (e.g.,
+<code>"rpc"</code> for Rational Polynomial Coefficients,
+<code>"polynomial"</code>, <code>"lookup"</code> for coordinate arrays).
+Custom transformation types are allowed for domain-specific use
+cases.</p>
+<p>When <code>spatial:transform_type</code> is omitted, implementations
+MUST assume <code>"affine"</code> for backwards compatibility.
+Implementations encountering unknown transform types SHOULD handle them
+gracefully (e.g., warn or skip processing rather than fail).</p>
+<h3 id="spatialtransform">spatial:transform</h3>
+<p>Affine transformation coefficients</p>
+<ul>
+<li><strong>Type</strong>: <code>number[6]</code></li>
+<li><strong>Required</strong>: Conditional. Required when
+<code>spatial:transform_type</code> is <code>"affine"</code> or
+omitted.</li>
+</ul>
+<p>Mapping from array index space to coordinate space that preserves
+points, straight lines, and ratios, including scaling, rotating, or
+translating. Used when <code>spatial:transform_type</code> is
+<code>"affine"</code> or omitted (default behavior).</p>
+<p>Exactly 6 elements <code>[a, b, c, d, e, f]</code>; the implicit last
+row of the homogeneous matrix is <code>0, 0, 1</code> and is
+omitted.</p>
+<p>The 2D transformation maps array indices (col_index, row_index) to
+spatial coordinates (x, y) according to:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode txt"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>  [x]   [a, b, c]   [col_index]</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  [y] = [d, e, f] * [row_index]</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  [1]   [0, 0, 1]   [    1    ]</span></code></pre></div>
+<p>Which expands to:</p>
+<ul>
+<li><code>x = a*col_index + b*row_index + c</code></li>
+<li><code>y = d*col_index + e*row_index + f</code></li>
+</ul>
+<p>Here <code>col_index</code> is the integer array index along the
+X-axis dimension (named in <code>spatial:dimensions[1]</code>);
+<code>row_index</code> is the integer array index along the Y-axis
+dimension (named in <code>spatial:dimensions[0]</code>). The transform
+is therefore independent of the array's physical axis order: a reader
+locates the X and Y array positions via <code>dimension_names</code> and
+supplies the corresponding indices.</p>
+<p>Where:</p>
+<ul>
+<li><code>a</code>: Resolution along the X axis</li>
+<li><code>b</code>: X-axis rotation from the East-West parallel (usually
+0)</li>
+<li><code>c</code>: Western-most coordinate of the X axis</li>
+<li><code>d</code>: Y-axis rotation from the North-South meridian
+(usually 0)</li>
+<li><code>e</code>: Resolution along the Y axis (negative value for
+north-up images)</li>
+<li><code>f</code>: Northern-most coordinate of the Y axis</li>
+</ul>
+<h4 id="coordinate-convention">Coordinate convention</h4>
+<p>The transform operates on array indices where <code>(0, 0)</code> is
+at the <strong>top-left corner</strong> of the top-left pixel, and
+<code>(width, height)</code> is at the bottom-right corner of the
+bottom-right pixel. The center of the top-left pixel is at
+<code>(0.5, 0.5)</code>.</p>
+<p>This follows the GDAL geotransform and Python's Affine library
+convention.</p>
+<p>Note: Rasterio's <code>xy()</code> and <code>rowcol()</code> methods
+automatically add/subtract 0.5 to convert between pixel coordinates and
+corner coordinates. For example, <code>transformer.xy(0, 0)</code> is
+equivalent to applying this transform to <code>(0.5, 0.5)</code>, giving
+the coordinate at the center of the first pixel.</p>
+<h4 id="coefficient-ordering">Coefficient ordering</h4>
+<p>This format uses the Rasterio/Affine coefficient ordering:
+<code>[a, b, c, d, e, f]</code></p>
+<p>This is the same ordering used by:</p>
+<ul>
+<li><a
+href="https://rasterio.readthedocs.io/en/stable/topics/transforms.html">Rasterio's
+<code>Affine</code> transformation</a> and <code>.transform</code>
+attribute</li>
+<li>Python's <a
+href="https://affine.readthedocs.io/en/latest/"><code>Affine</code></a>
+library</li>
+<li>The matrix form commonly used in geospatial Python libraries</li>
+</ul>
+<p><strong>Converting to/from GDAL's coefficient ordering:</strong></p>
+<p>GDAL's <a
+href="https://gdal.org/en/stable/tutorials/geotransforms_tut.html"><code>GetGeoTransform</code></a>
+uses a different order: <code>[c, a, b, f, d, e]</code> or
+<code>[GT(0), GT(1), GT(2), GT(3), GT(4), GT(5)]</code></p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># From GDAL GetGeoTransform to spatial:transform</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>gdal_gt <span class="op">=</span> src.GetGeoTransform()  <span class="co"># [GT(0), GT(1), GT(2), GT(3), GT(4), GT(5)]</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>spatial_transform <span class="op">=</span> [gdal_gt[<span class="dv">1</span>], gdal_gt[<span class="dv">2</span>], gdal_gt[<span class="dv">0</span>],</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>                     gdal_gt[<span class="dv">4</span>], gdal_gt[<span class="dv">5</span>], gdal_gt[<span class="dv">3</span>]]</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># From Rasterio Affine to spatial:transform</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> affine <span class="im">import</span> Affine</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>affine_transform <span class="op">=</span> src.transform  <span class="co"># Affine object</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>spatial_transform <span class="op">=</span> <span class="bu">list</span>(affine_transform)[:<span class="dv">6</span>]  <span class="co"># Direct conversion</span></span></code></pre></div>
+<h4 id="usage-with-multiscales-convention">Usage with <a
+href="https://github.com/zarr-conventions/multiscales"><code>multiscales</code></a>
+convention</h4>
+<p>The multiscales convention defines transformations between resolution
+levels using the formula:</p>
+<pre><code>X_current = X_source × scale + translation</code></pre>
+<p>This is a domain-agnostic affine transformation (scale followed by
+translation). When composing with the <code>spatial</code> convention,
+the interpretation depends on <code>spatial:registration</code>:</p>
+<p>When <code>spatial:registration</code> is <code>"pixel"</code> (the
+default), the pixel origin is defined by the
+<code>spatial:transform</code> (coefficients <code>c</code> and
+<code>f</code>) or <code>spatial:bbox</code> at each layout level. For
+standard geospatial overviews where all resolution levels share the same
+coordinate origin, the multiscales <code>translation</code> should be
+<code>[0.0, 0.0]</code>—only the pixel resolution (scale) changes
+between levels.</p>
+<p>The <code>spatial:transform</code> origin coordinates
+(<code>c</code>, <code>f</code>) remain constant across levels, while
+the pixel size (<code>a</code>, <code>e</code>) varies according to the
+resolution. Implementations must ensure consistency: if a level has
+<code>"scale": [2.0, 2.0]</code> relative to the base, its
+<code>spatial:transform</code> pixel dimensions should be twice those of
+the base level.</p>
+<p>Non-zero translation values are valid when there are actual spatial
+offsets between levels (e.g., cropped extents), but this is uncommon for
+georeferenced image pyramids.</p>
+<p><strong>Recommendation:</strong> When composing with multiscales, it
+is highly recommended to specify <code>spatial:transform</code> and
+<code>spatial:shape</code> explicitly at each layout level. This ensures
+unambiguous georeferencing and avoids relying on derived calculations
+from multiscales transform parameters.</p>
+<p>See <a href="examples/multiscales.json">examples/multiscales.json</a>
+for a complete example.</p>
+<h3 id="spatialshape">spatial:shape</h3>
+<p>Shape of spatial dimensions</p>
+<ul>
+<li><strong>Type</strong>: <code>integer[2]</code></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<p>Specifies the size of the two X/Y spatial axes in array index units:
+<code>[height, width]</code> corresponding to <code>[y, x]</code>
+(exactly 2 elements).</p>
+<p>This property is particularly useful when:</p>
+<ul>
+<li>The spatial shape differs from the full array shape (e.g., when the
+array includes non-spatial dimensions such as time, bands, or Z)</li>
+<li>Used with multiscales convention to specify shape at different
+resolution levels</li>
+<li>Documenting the spatial extent explicitly</li>
+</ul>
+<h3 id="spatialregistration">spatial:registration</h3>
+<p>Grid cell registration type</p>
+<ul>
+<li><strong>Type</strong>: <code>string</code></li>
+<li><strong>Required</strong>: No</li>
+<li><strong>Default</strong>: <code>"pixel"</code></li>
+<li><strong>Valid values</strong>: <code>"node"</code> or
+<code>"pixel"</code></li>
+</ul>
+<p>Specifies whether the grid uses node registration (grid-registered)
+or pixel registration (cell-registered). This property is particularly
+important for grids where the interpretation of coordinate ranges
+differs between registration types.</p>
+<h4 id="node-registration-gridnode">Node Registration (grid/node)</h4>
+<p>Node-registered grids have cells centered on the grid-lines. The
+coordinate ranges (<code>spatial:bbox</code> and
+<code>spatial:transform</code>) refer to the centers of the cells on the
+outside border of the grid, and the footprints of the cells extend 1/2
+cell width outside these ranges.</p>
+<ul>
+<li>Cells are centered on coordinate points</li>
+<li>Commonly used for discrete point data representation</li>
+<li>A global grid will have cells centered directly on the North and
+South Poles</li>
+<li>Has one more row and one more column than a pixel-registered grid
+with identical range</li>
+</ul>
+<h4 id="pixel-registration-cellpixel">Pixel Registration
+(cell/pixel)</h4>
+<p>Pixel-registered grids have cells lying between the grid-lines. The
+coordinate ranges refer to the outside edges of the boundaries of the
+grid.</p>
+<ul>
+<li>Cell boundaries align with coordinate points</li>
+<li>Commonly used in images to prevent edge pixels from being cut in
+half</li>
+<li>A global grid will touch the edges of the poles without covering
+their centers</li>
+<li>Each cell in one registration overlaps quadrants of four cells in
+the corresponding node-registration</li>
+</ul>
+<h4 id="important-considerations">Important considerations</h4>
+<ul>
+<li>Converting between registration types results in relief flattening,
+as each cell in one registration overlies corners of four cells in the
+other</li>
+<li>The conversion process averages values, reducing local highs and
+raising local deeps</li>
+<li>Most grid applications recognize both types, but misidentifying the
+registration can shift cell locations and data</li>
+<li>This property helps tools correctly interpret the relationship
+between array indices and spatial coordinates</li>
+</ul>
+<p>When <code>spatial:registration</code> is omitted, implementations
+MUST assume <code>"pixel"</code> registration for backwards
+compatibility.</p>
+<h4 id="relationship-to-other-formats">Relationship to other
+formats</h4>
+<p>This property corresponds to similar concepts in other geospatial
+formats:</p>
+<ul>
+<li><strong>GeoTIFF</strong>: <code>"pixel"</code> = PixelIsArea
+(default), <code>"node"</code> = PixelIsPoint</li>
+<li><strong>GMT</strong>: <code>"pixel"</code> = pixel registration,
+<code>"node"</code> = gridline registration</li>
+<li><strong>NetCDF-CF</strong>: Related to the interpretation of
+coordinate bounds</li>
+</ul>
+<h4 id="references">References</h4>
+<p>For more detailed information on grid cell registration concepts:</p>
+<ul>
+<li>NOAA NCEI: <a
+href="https://www.ncei.noaa.gov/products/grid-cell-registration">Grid
+Cell Registration</a></li>
+<li>GMT Documentation: <a
+href="https://docs.generic-mapping-tools.org/6.4/cookbook/options.html#option-nodereg">Grid
+registration</a></li>
+<li>GeoTIFF Specification: <a
+href="http://docs.opengeospatial.org/is/19-008r4/19-008r4.html#_raster_space">Section
+2.5.2.2 Raster Space</a></li>
+</ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-array-example-with-spatial-convention-only">Basic Array
+Example with Spatial Convention Only</h3>
+<p>For non-geospatial data or when CRS is not needed:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;zarr_format&quot;</span><span class="fu">:</span> <span class="dv">3</span><span class="fu">,</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;node_type&quot;</span><span class="fu">:</span> <span class="st">&quot;array&quot;</span><span class="fu">,</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;dimension_names&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;y&quot;</span><span class="ot">,</span> <span class="st">&quot;x&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;attributes&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;zarr_conventions&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>      <span class="fu">{</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;schema_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://raw.githubusercontent.com/zarr-conventions/spatial/refs/tags/v0.1/schema.json&quot;</span><span class="fu">,</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;spec_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://github.com/zarr-conventions/spatial/blob/v0.1/README.md&quot;</span><span class="fu">,</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;uuid&quot;</span><span class="fu">:</span> <span class="st">&quot;689b58e2-cf7b-45e0-9fff-9cfc0883d6b4&quot;</span><span class="fu">,</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;spatial&quot;</span><span class="fu">,</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;description&quot;</span><span class="fu">:</span> <span class="st">&quot;Spatial coordinate information&quot;</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;spatial:dimensions&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;y&quot;</span><span class="ot">,</span> <span class="st">&quot;x&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;spatial:shape&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="dv">1024</span><span class="ot">,</span> <span class="dv">1024</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;spatial:transform&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fl">1.0</span><span class="ot">,</span> <span class="fl">0.0</span><span class="ot">,</span> <span class="fl">0.0</span><span class="ot">,</span> <span class="fl">0.0</span><span class="ot">,</span> <span class="fl">-1.0</span><span class="ot">,</span> <span class="fl">1024.0</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;spatial:bbox&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fl">0.0</span><span class="ot">,</span> <span class="fl">0.0</span><span class="ot">,</span> <span class="fl">1024.0</span><span class="ot">,</span> <span class="fl">1024.0</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;spatial:registration&quot;</span><span class="fu">:</span> <span class="st">&quot;pixel&quot;</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<h3 id="dem-with-node-registration">DEM with Node Registration</h3>
+<p>For a Digital Elevation Model using node registration
+(grid-registered):</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;zarr_format&quot;</span><span class="fu">:</span> <span class="dv">3</span><span class="fu">,</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;node_type&quot;</span><span class="fu">:</span> <span class="st">&quot;array&quot;</span><span class="fu">,</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;dimension_names&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;y&quot;</span><span class="ot">,</span> <span class="st">&quot;x&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;attributes&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;zarr_conventions&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>      <span class="fu">{</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;schema_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://raw.githubusercontent.com/zarr-conventions/spatial/refs/tags/v0.1/schema.json&quot;</span><span class="fu">,</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;spec_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://github.com/zarr-conventions/spatial/blob/v0.1/README.md&quot;</span><span class="fu">,</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;uuid&quot;</span><span class="fu">:</span> <span class="st">&quot;689b58e2-cf7b-45e0-9fff-9cfc0883d6b4&quot;</span><span class="fu">,</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;spatial&quot;</span><span class="fu">,</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;description&quot;</span><span class="fu">:</span> <span class="st">&quot;Spatial coordinate information&quot;</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;spatial:dimensions&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;y&quot;</span><span class="ot">,</span> <span class="st">&quot;x&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;spatial:shape&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="dv">3601</span><span class="ot">,</span> <span class="dv">3601</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;spatial:transform&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>      <span class="fl">0.000277777778</span><span class="ot">,</span> <span class="fl">0.0</span><span class="ot">,</span> <span class="fl">-180.0</span><span class="ot">,</span> <span class="fl">0.0</span><span class="ot">,</span> <span class="fl">-0.000277777778</span><span class="ot">,</span> <span class="fl">90.0</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;spatial:bbox&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fl">-180.0</span><span class="ot">,</span> <span class="fl">-90.0</span><span class="ot">,</span> <span class="fl">180.0</span><span class="ot">,</span> <span class="fl">90.0</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;spatial:registration&quot;</span><span class="fu">:</span> <span class="st">&quot;node&quot;</span></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>In this example, the grid has 3601 x 3601 cells covering -180° to
+180° longitude and -90° to 90° latitude. With node registration, cells
+are centered on the coordinate points, including cells centered exactly
+on the North Pole (90°) and South Pole (-90°). The cell footprints
+extend 1/2 cell width (approximately 0.00013889°) beyond these
+ranges.</p>
+<h3 id="composition-with-the-proj-convention">Composition with the
+<code>proj</code> Convention</h3>
+<p>For geospatial data, combine <code>spatial</code> with
+<code>proj</code> for complete coordinate information:</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;zarr_format&quot;</span><span class="fu">:</span> <span class="dv">3</span><span class="fu">,</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;node_type&quot;</span><span class="fu">:</span> <span class="st">&quot;array&quot;</span><span class="fu">,</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;dimension_names&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;Y&quot;</span><span class="ot">,</span> <span class="st">&quot;X&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;attributes&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;zarr_conventions&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>      <span class="fu">{</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;schema_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://raw.githubusercontent.com/zarr-conventions/proj/refs/tags/v0.1/schema.json&quot;</span><span class="fu">,</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;spec_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://github.com/zarr-conventions/proj/blob/v0.1/README.md&quot;</span><span class="fu">,</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;uuid&quot;</span><span class="fu">:</span> <span class="st">&quot;f17cb550-5864-4468-aeb7-f3180cfb622f&quot;</span><span class="fu">,</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;proj&quot;</span><span class="fu">,</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;description&quot;</span><span class="fu">:</span> <span class="st">&quot;Coordinate reference system information for geospatial data&quot;</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>      <span class="fu">{</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;schema_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://raw.githubusercontent.com/zarr-conventions/spatial/refs/tags/v0.1/schema.json&quot;</span><span class="fu">,</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;spec_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://github.com/zarr-conventions/spatial/blob/v0.1/README.md&quot;</span><span class="fu">,</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;uuid&quot;</span><span class="fu">:</span> <span class="st">&quot;689b58e2-cf7b-45e0-9fff-9cfc0883d6b4&quot;</span><span class="fu">,</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;spatial&quot;</span><span class="fu">,</span></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;description&quot;</span><span class="fu">:</span> <span class="st">&quot;Spatial coordinate information&quot;</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;proj:code&quot;</span><span class="fu">:</span> <span class="st">&quot;EPSG:3857&quot;</span><span class="fu">,</span></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;spatial:dimensions&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;Y&quot;</span><span class="ot">,</span> <span class="st">&quot;X&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;spatial:bbox&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>      <span class="fl">-20037508.342789244</span><span class="ot">,</span> <span class="fl">-20037508.342789244</span><span class="ot">,</span> <span class="fl">20037508.342789244</span><span class="ot">,</span></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>      <span class="fl">20037508.342789244</span></span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;spatial:transform&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>      <span class="fl">156543.03392804097</span><span class="ot">,</span> <span class="fl">0.0</span><span class="ot">,</span> <span class="fl">-20037508.342789244</span><span class="ot">,</span> <span class="fl">0.0</span><span class="ot">,</span> <span class="fl">-156543.03392804097</span><span class="ot">,</span></span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>      <span class="fl">20037508.342789244</span></span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span></span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<h3 id="composability-with-multiscales">Composability with
+Multiscales</h3>
+<p>The spatial: convention can extend multiscales layouts by adding
+spatial properties to individual resolution levels:</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;zarr_conventions&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;schema_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://raw.githubusercontent.com/zarr-conventions/multiscales/refs/tags/v0.1/schema.json&quot;</span><span class="fu">,</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;spec_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://github.com/zarr-conventions/multiscales/blob/v0.1/README.md&quot;</span><span class="fu">,</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;uuid&quot;</span><span class="fu">:</span> <span class="st">&quot;d35379db-88df-4056-af3a-620245f8e347&quot;</span><span class="fu">,</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;multiscales&quot;</span><span class="fu">,</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;description&quot;</span><span class="fu">:</span> <span class="st">&quot;Multiscale layout of zarr datasets&quot;</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;schema_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://raw.githubusercontent.com/zarr-conventions/proj/refs/tags/v0.1/schema.json&quot;</span><span class="fu">,</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;spec_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://github.com/zarr-conventions/proj/blob/v0.1/README.md&quot;</span><span class="fu">,</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;uuid&quot;</span><span class="fu">:</span> <span class="st">&quot;f17cb550-5864-4468-aeb7-f3180cfb622f&quot;</span><span class="fu">,</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;proj&quot;</span><span class="fu">,</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;description&quot;</span><span class="fu">:</span> <span class="st">&quot;Coordinate reference system information for geospatial data&quot;</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;schema_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://raw.githubusercontent.com/zarr-conventions/spatial/refs/tags/v0.1/schema.json&quot;</span><span class="fu">,</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;spec_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://github.com/zarr-conventions/spatial/blob/v0.1/README.md&quot;</span><span class="fu">,</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;uuid&quot;</span><span class="fu">:</span> <span class="st">&quot;689b58e2-cf7b-45e0-9fff-9cfc0883d6b4&quot;</span><span class="fu">,</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;spatial&quot;</span><span class="fu">,</span></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;description&quot;</span><span class="fu">:</span> <span class="st">&quot;Spatial coordinate information&quot;</span></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;multiscales&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;layout&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>      <span class="fu">{</span></span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;asset&quot;</span><span class="fu">:</span> <span class="st">&quot;r10m&quot;</span><span class="fu">,</span></span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;transform&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;scale&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fl">1.0</span><span class="ot">,</span> <span class="fl">1.0</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;translation&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fl">0.0</span><span class="ot">,</span> <span class="fl">0.0</span><span class="ot">]</span></span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>        <span class="fu">},</span></span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;spatial:shape&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="dv">1200</span><span class="ot">,</span> <span class="dv">1200</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;spatial:transform&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fl">10.0</span><span class="ot">,</span> <span class="fl">0.0</span><span class="ot">,</span> <span class="fl">500000.0</span><span class="ot">,</span> <span class="fl">0.0</span><span class="ot">,</span> <span class="fl">-10.0</span><span class="ot">,</span> <span class="fl">5000000.0</span><span class="ot">]</span></span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a>      <span class="fu">{</span></span>
+<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;asset&quot;</span><span class="fu">:</span> <span class="st">&quot;r20m&quot;</span><span class="fu">,</span></span>
+<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;derived_from&quot;</span><span class="fu">:</span> <span class="st">&quot;r10m&quot;</span><span class="fu">,</span></span>
+<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;transform&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;scale&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fl">2.0</span><span class="ot">,</span> <span class="fl">2.0</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;translation&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fl">0.0</span><span class="ot">,</span> <span class="fl">0.0</span><span class="ot">]</span></span>
+<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a>        <span class="fu">},</span></span>
+<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;spatial:shape&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="dv">600</span><span class="ot">,</span> <span class="dv">600</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;spatial:transform&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fl">20.0</span><span class="ot">,</span> <span class="fl">0.0</span><span class="ot">,</span> <span class="fl">500000.0</span><span class="ot">,</span> <span class="fl">0.0</span><span class="ot">,</span> <span class="fl">-20.0</span><span class="ot">,</span> <span class="fl">5000000.0</span><span class="ot">]</span></span>
+<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span></span>
+<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span></span>
+<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;proj:code&quot;</span><span class="fu">:</span> <span class="st">&quot;EPSG:32633&quot;</span><span class="fu">,</span></span>
+<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;spatial:dimensions&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;Y&quot;</span><span class="ot">,</span> <span class="st">&quot;X&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;spatial:bbox&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fl">500000.0</span><span class="ot">,</span> <span class="fl">4988000.0</span><span class="ot">,</span> <span class="fl">512000.0</span><span class="ot">,</span> <span class="fl">5000000.0</span><span class="ot">]</span></span>
+<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>In this example:</p>
+<ul>
+<li>The group-level <code>proj:code</code> defines the CRS for all
+resolution levels</li>
+<li>The group-level <code>spatial:dimensions</code> and
+<code>spatial:bbox</code> apply to all resolution levels</li>
+<li>Each layout item has its own <code>spatial:shape</code> and
+<code>spatial:transform</code> specific to that resolution</li>
+<li>The multiscales convention defines the relative transformations
+between levels via the <code>transform</code> object</li>
+<li>This enables efficient storage of multi-resolution geospatial data
+with proper georeferencing at each level</li>
+<li>Note how CRS information (<code>proj</code>) is separated from
+spatial coordinate information (<code>spatial</code>)</li>
+</ul>
+<h2 id="faq">FAQ</h2>
+<h3 id="why-are-spatial-and-proj-separate-conventions">Why are
+<code>spatial</code> and <a
+href="https://github.com/zarr-conventions/proj"><code>proj</code></a>
+separate conventions?</h3>
+<p>As explained in the <a
+href="https://rasterio.readthedocs.io/">rasterio documentation</a>:
+"There are two parts to the georeferencing of raster datasets: the
+definition of the local, regional, or global system in which a raster's
+pixels are located; and the parameters by which pixel coordinates are
+transformed into coordinates in that system."</p>
+<p>This fundamental distinction motivated the design decision (<a
+href="https://github.com/zarr-conventions/zarr-conventions/issues/9">zarr-conventions
+issue #9</a>) to separate these concerns into two conventions:</p>
+<ol type="1">
+<li><strong><a
+href="https://github.com/zarr-conventions/proj"><code>proj</code></a>:</strong>
+defines the coordinate reference system (CRS): the "local, regional, or
+global system" using EPSG codes, WKT2, or PROJJSON</li>
+<li><strong><code>spatial</code>:</strong> Defines the coordinate
+transformation: the "parameters by which pixel coordinates are
+transformed" including transform matrices, bounding boxes, and dimension
+mappings</li>
+</ol>
+<p>This separation provides several benefits:</p>
+<ul>
+<li><strong>Broader applicability</strong>: Bounds and transforms are
+useful beyond geospatial data (microscopy, medical imaging)</li>
+<li><strong>Simpler model</strong>: No need for complex inheritance or
+override mechanisms - CRS can be defined at group level, while spatial
+coordinates vary per array</li>
+<li><strong>Cleaner conceptual model</strong>: Each convention has a
+single, well-defined purpose</li>
+<li><strong>Tool interoperability</strong>: Non-geospatial tools can use
+spatial coordinates without understanding CRS specifications</li>
+<li><strong>Modular composition</strong>: Each convention can evolve
+independently</li>
+</ul>
+<h3 id="how-does-this-compare-to-the-stac-projection-extension">How does
+this compare to the STAC Projection Extension?</h3>
+<p>The STAC Projection Extension combines CRS and spatial coordinate
+information in a single extension. This spatial convention takes a
+different approach:</p>
+<ul>
+<li><strong>STAC approach</strong>: Single <code>proj</code> extension
+with both CRS (<code>proj:epsg</code>, <code>proj:wkt2</code>) and
+coordinates (<code>proj:bbox</code>, <code>proj:transform</code>)</li>
+<li><strong>This approach</strong>: Separate conventions -
+<code>proj</code> for CRS, <code>spatial</code> for coordinates</li>
+</ul>
+<p>Both approaches are valid. The separated approach prioritizes
+modularity and broader applicability, while STAC prioritizes simplicity
+for the geospatial-only use case.</p>
+<h3 id="can-i-use-spatial-without-proj">Can I use <code>spatial</code>
+without <a
+href="https://github.com/zarr-conventions/proj"><code>proj</code></a>?</h3>
+<p>Yes! The <code>spatial</code> convention is useful on its own
+for:</p>
+<ul>
+<li>Non-geospatial data with spatial relationships (microscopy, medical
+imaging)</li>
+<li>Data where coordinates are in abstract units</li>
+<li>Workflows that don't need formal CRS definitions</li>
+<li>Cases where CRS information is managed separately</li>
+</ul>
+<h3 id="does-spatial-replace-explicit-coordinate-arrays">Does
+<code>spatial</code> replace explicit coordinate arrays?</h3>
+<p><strong>Yes, for affine cases.</strong> The
+<code>spatial:transform</code> provides <em>implicit</em> coordinates:
+applying the affine matrix to an array index yields the coordinate of
+that cell, so explicit per-axis <code>x</code>/<code>y</code> coordinate
+arrays (as commonly stored alongside NetCDF/xarray data) are not
+required and would be redundant.</p>
+<p>Storing explicit coordinate arrays is still allowed — for instance,
+when:</p>
+<ul>
+<li>Coordinates are non-affine (irregular spacing, curvilinear grids,
+swath data) and cannot be expressed by
+<code>spatial:transform_type: "affine"</code>. A future
+<code>spatial:transform_type: "lookup"</code> (see <a
+href="#spatialtransform_type">spatial:transform_type</a>) is intended to
+reference such arrays explicitly.</li>
+<li>You want xarray/CF tooling to discover coordinates by name without
+computing them from the transform.</li>
+</ul>
+<p>In those cases the explicit coordinate arrays carry the values;
+<code>spatial</code> still describes the spatial dimensions and any
+bounding box, and <code>proj</code> (if present) defines the CRS those
+values live in.</p>
+<h3 id="can-i-use-spatial-at-the-group-level">Can I use spatial: at the
+group level?</h3>
+<p>Yes, <code>spatial</code> properties can be defined at both group and
+array levels. When defined at the group level:</p>
+<ul>
+<li>Properties apply to direct child arrays that don't define their own
+<code>spatial</code> properties</li>
+<li>This is useful when multiple arrays share the same spatial
+coordinate system</li>
+<li>Arrays can define their own <code>spatial</code> properties to
+override or supplement group-level definitions</li>
+</ul>
+<p>This is particularly useful with multiscales, where the CRS
+(<code>proj</code>) is shared but spatial properties
+(<code>spatial:shape</code>, <code>spatial:transform</code>) vary per
+resolution level.</p>
+<h3 id="whats-required-when-using-spatial-with-proj">What's required
+when using spatial: with proj?</h3>
+<p>When composing <code>spatial</code> with a <code>proj</code>
+convention:</p>
+<ul>
+<li>Both conventions must be listed in
+<code>zarr_conventions</code></li>
+<li><code>spatial:dimensions</code> must be provided on each array to
+identify which of the array's <code>dimension_names</code> are
+spatial</li>
+<li>The coordinate values in <code>spatial:bbox</code> and
+<code>spatial:transform</code> should be in the coordinate system
+defined by <code>proj</code></li>
+</ul>
+<h3
+id="how-does-the-convention-support-different-transformation-types">How
+does the convention support different transformation types?</h3>
+<p>The <code>spatial:transform_type</code> property enables
+extensibility for different coordinate transformation models:</p>
+<ul>
+<li><strong>Current support</strong>: Only <code>"affine"</code>
+transformations are currently defined</li>
+<li><strong>Default behavior</strong>: When
+<code>spatial:transform_type</code> is omitted, affine transformation is
+assumed for backwards compatibility</li>
+<li><strong>Future extensions</strong>: Additional transform types
+(e.g., RPC, polynomial, lookup tables) can be added in future versions
+without breaking existing implementations</li>
+<li><strong>Custom types</strong>: Domain-specific transform types are
+allowed for specialized use cases</li>
+<li><strong>Forward compatibility</strong>: The convention does not use
+a fixed enum, allowing new transform types to be added without
+invalidating old schemas</li>
+</ul>
+<p>Implementations should handle unknown transform types gracefully
+(warn or skip) rather than failing, ensuring forward compatibility as
+new transform types are standardized.</p>
+<h3 id="what-about-a-z-depthaltitude-dimension-or-3d-data">What about a
+Z (depth/altitude) dimension or 3D data?</h3>
+<p>In v0.1, <code>spatial</code> describes only the two horizontal X/Y
+axes. Arrays may still have additional dimensions (Z, time, bands,
+etc.); the <code>spatial</code> properties simply describe the X/Y axes
+of such arrays and say nothing about the other axes.</p>
+<p>This is a deliberate choice for v0.1 (see <a
+href="https://github.com/zarr-conventions/spatial/issues/10">issue
+#10</a>):</p>
+<ul>
+<li>No mainstream geospatial library supports 3D affine transforms —
+GDAL, rasterio, the Affine library, and GeoTIFF are all strictly 2D.
+CF/NetCDF treats vertical axes as independent 1D coordinate variables
+rather than as part of an affine transform.</li>
+<li>In practice the Z axis is almost always independent of X/Y (just a
+scale + offset, or irregular coordinate values), so a full 3D affine
+with XZ/YZ rotation would be overkill.</li>
+<li>Keeping v0.1 small and stable lets the convention be adopted broadly
+for the well-understood 2D case before adding spec surface area driven
+by less common use cases.</li>
+</ul>
+<p>Non-X/Y axes (Z, time, bands, …) can be described by composing with
+another convention, e.g., a CF-style coordinate variable convention. A
+future revision of <code>spatial</code> (or a sibling convention) may
+add explicit ND coordinate semantics once the ecosystem need and design
+are clear.</p>
+<h3
+id="how-does-spatialregistration-relate-to-geotiff-pixelisareapixelispoint">How
+does spatial:registration relate to GeoTIFF
+PixelIsArea/PixelIsPoint?</h3>
+<p>The <code>spatial:registration</code> property directly maps to
+GeoTIFF's raster space concepts:</p>
+<ul>
+<li><p><strong><code>spatial:registration: "pixel"</code></strong>
+(default) = <strong>GeoTIFF PixelIsArea</strong>: Pixels represent
+areas/cells with boundaries at coordinate points. An N×M image covers
+bounds (0,0) to (N,M).</p></li>
+<li><p><strong><code>spatial:registration: "node"</code></strong> =
+<strong>GeoTIFF PixelIsPoint</strong>: Pixel values are point
+measurements at coordinate locations. An N×M image covers bounds (0,0)
+to (N-1,M-1).</p></li>
+</ul>
+<p>When converting GeoTIFF data to Zarr, use
+<code>spatial:registration: "node"</code> for PixelIsPoint GeoTIFFs and
+<code>spatial:registration: "pixel"</code> (or omit it) for PixelIsArea
+GeoTIFFs.</p>
+<h3 id="when-should-i-use-node-vs-pixel-registration">When should I use
+node vs pixel registration?</h3>
+<p>The choice between node and pixel registration depends on your data
+type and how it should be interpreted:</p>
+<p><strong>Use node registration when:</strong></p>
+<ul>
+<li>Representing discrete point measurements (e.g., weather station data
+interpolated to a grid)</li>
+<li>Working with Digital Elevation Models where elevation values
+represent specific coordinate points</li>
+<li>You need cells centered on specific coordinate values (e.g., cells
+at exactly 0°, 1°, 2° longitude)</li>
+<li>Converting from point data to a gridded format</li>
+<li>Converting GeoTIFF data with PixelIsPoint</li>
+<li>Working with data formats that traditionally use grid registration
+(e.g., some GMT gridline grids, NetCDF grids)</li>
+</ul>
+<p><strong>Use pixel registration when:</strong></p>
+<ul>
+<li>Working with imagery or raster data where pixels represent
+areas</li>
+<li>Cell boundaries need to align with specific coordinate values</li>
+<li>Processing data where edge pixels should not be cut in half at
+boundaries</li>
+<li>Converting GeoTIFF data with PixelIsArea (the GeoTIFF default)</li>
+<li>Working with formats that traditionally use cell registration (e.g.,
+most GeoTIFFs, COG)</li>
+<li>Composing with the multiscales convention for image pyramids</li>
+</ul>
+<p><strong>Important notes:</strong></p>
+<ul>
+<li>A node-registered grid with shape [n, m] covering the same extent as
+a pixel-registered grid will have one more row and column</li>
+<li>For example, a 1° global grid: node registration would be 181 x 361
+(cells at -90° to 90° and -180° to 180°), while pixel registration would
+be 180 x 360 (cells between these values)</li>
+<li>When in doubt, use pixel registration (the default) as it's more
+common for imagery and prevents edge artifacts</li>
+</ul>
+<h2 id="versioning-and-compatibility">Versioning and Compatibility</h2>
+<p>This convention is identified by its permanent UUID
+(<code>689b58e2-cf7b-45e0-9fff-9cfc0883d6b4</code>). The UUID MUST NOT
+change across versions; a different UUID denotes a different convention,
+not a new version.</p>
+<p>The convention is versioned in this repository and tagged according
+to its maturity in the <a
+href="https://github.com/zarr-conventions/.github/blob/main/profile/README.md">Zarr
+Conventions Framework</a>, following the proposed GeoZarr versioning
+policy (<a
+href="https://github.com/zarr-developers/geozarr-spec/pull/139">geozarr-spec#139</a>).
+The current <code>v0.x</code> releases are pre-stable: <strong>breaking
+changes should be expected until the first stable release,
+<code>v1</code>.</strong> We anticipate releasing <code>v1</code> before
+the end of 2026.</p>
+<p>A specific version is expressed by the tag in this convention's
+<code>schema_url</code> and <code>spec_url</code> (for example,
+<code>v0.1</code>); the convention does not define a separate
+<code>version</code> attribute. Whether versions after <code>v1</code>
+follow Semantic Versioning, integer versions, or another scheme is
+deferred (see <a
+href="https://github.com/zarr-developers/geozarr-spec/issues/102">geozarr-spec#102</a>
+and <a
+href="https://github.com/zarr-conventions/zarr-conventions-spec/issues/29">zarr-conventions-spec#29</a>)
+and is not prescribed here.</p>
+<p>There is no stable alternative for describing the relationship
+between array indices and X/Y spatial coordinates in Zarr, so we
+encourage you to try this convention now; early adoption and
+implementation feedback are what move it toward a stable
+<code>v1</code>.</p>
+<h3 id="compatibility-guarantees">Compatibility Guarantees</h3>
+<p>Per the Zarr Conventions Framework, this convention is safely
+ignorable: it changes only how data is <em>interpreted</em>, never how
+it is encoded or stored.</p>
+<ul>
+<li>An implementation that does not recognize this convention (by UUID
+or schema URL), or that encounters a newer version of it, MUST still be
+able to read the underlying Zarr arrays correctly.</li>
+<li>Implementations SHOULD gracefully handle unknown optional fields
+rather than failing, so that additive changes do not break existing
+readers.</li>
+</ul>
+<h2 id="acknowledgements">Acknowledgements</h2>
+<p>The template is based on the <a
+href="https://github.com/stac-extensions/template/blob/main/README.md">STAC
+extensions template</a>.</p>
+<p>The convention was copied and modified from <a
+href="https://github.com/zarr-developers/zarr-extensions/pull/21">https://github.com/zarr-developers/zarr-extensions/pull/21</a>
+and <a
+href="https://github.com/EOPF-Explorer/data-model/blob/main/attributes/geo/proj/"><span>https://github.com/EOPF-Explorer/data-model/blob/main/attributes/geo/proj/</span></a>.</p>
+</body>
+</html>
