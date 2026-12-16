@@ -7,15 +7,36 @@ used in `schema_url` and `spec_url`.
 
 ## [Unreleased]
 
-## [v1.0] - YYYY-MM-DD
-
-### Removed
+## [v1.0] - 2027-01-08
 
 ### Changed
 
+#### Convention declaration
+
+- **Breaking**: The `spatial` entry in `zarr_conventions` must have both `uuid` and `schema_url`. In v0.1, any one of `uuid`, `schema_url` or `spec_url` was sufficient.
+
+#### Composition with `multiscales`
+
+- **Breaking**: When `spatial:transform_type` is `"affine"` or omitted, `spatial:transform` is required on every `layout` item.
+- **Breaking**: `spatial:transform` and `spatial:shape` must not be at the root `attributes` level when a `layout` is present.
+- **Breaking**: When the asset of a layout item also has `spatial:transform` or `spatial:shape`, its value must be equal to the value on the layout item.
+
+#### `spatial:dimensions`
+
+- **Breaking**: The two names must be different.
+- The schema now rejects an array that has no `dimension_names`. The v0.1 text already required `dimension_names`, but the v0.1 schema did not check it.
+
+#### Reserved names
+
+- **Breaking**: Attribute names that start with `spatial:` are reserved for this convention. The schema does not check this rule.
+
+#### Inheritance
+
+- **Breaking**: Each group-level property is inherited separately by the arrays that are direct children of the group. In v0.1, the text said both that group-level properties apply to arrays that do not define their own `spatial` properties, and that an array can supplement the group-level properties.
+
 #### `spatial:registration`
 
-- **Change**: `spatial:registration` now states only whether the origin of `spatial:transform` is the outer corner (`"pixel"`) or the center (`"node"`) of the first array element.`spatial:registration` no longer
+- **Change**: `spatial:registration` now states only whether the origin of `spatial:transform` is the outer corner (`"pixel"`) or the center (`"node"`) of the first array element. `spatial:registration` no longer
   references GeoTIFF PixelIsArea/PixelIsPoint or whether an element holds
   a point sample or an area value.
 
@@ -34,9 +55,21 @@ used in `schema_url` and `spec_url`.
   - **Readers**: For `"node"`, shift the origin of `spatial:transform` from the center to the outer corner of the first array element by keeping `a`, `b`, `d`, `e` and setting `c' = c - a/2 - b/2` and `f' = f - d/2 - e/2`. Apply this to every transform, including the transform on each `multiscales` layout item, or report `"node"` as not supported. Do not read a `"node"` transform as `"pixel"`.
   - **Validators**: No change. The schema accepts `"pixel"` and `"node"`, as in v0.1.
 
+#### Convention URLs
+
+- The `schema_url` is now `https://zarr-conventions.github.io/spatial/v1.0/schema.json` and the `spec_url` is now `https://zarr-conventions.github.io/spatial/v1.0/`. In v0.1, they were `https://raw.githubusercontent.com/zarr-conventions/spatial/refs/tags/v0.1/schema.json` and `https://github.com/zarr-conventions/spatial/blob/v0.1/README.md`.
+
 ### Added
 
+- The `"lookup"` value of `spatial:transform_type`, for data whose positions come from coordinate arrays. `spatial:transform` must not be present with this type.
+- The reserved `spatial:transform_type` values `"rpc"` and `"polynomial"`.
+- The rule for a `spatial:bbox` that crosses the antimeridian: `xmin` is greater than `xmax`. In all other cases, `xmin` must not be greater than `xmax`.
+- The rule that the transformation is authoritative when `spatial:bbox` does not agree with it.
+- The versioning policy for `v1.0` and later versions.
+
 ### Fixed
+
+- The schema no longer has constraints next to a `$ref`, which draft-07 validators must ignore.
 
 ## [v0.1] - 2026-06-12
 
