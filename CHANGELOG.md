@@ -19,12 +19,7 @@ used in `schema_url` and `spec_url`.
 
 - **Breaking**: When `spatial:transform_type` is `"affine"` or omitted, `spatial:transform` is required on every `layout` item.
 - **Breaking**: `spatial:transform` and `spatial:shape` must not be at the root `attributes` level when a `layout` is present.
-- **Breaking**: When the asset of a layout item also has `spatial:transform` or `spatial:shape`, its value must be equal to the value on the layout item.
-
-#### `spatial:dimensions`
-
-- **Breaking**: The two names must be different.
-- The schema now rejects an array that has no `dimension_names`. The v0.1 text already required `dimension_names`, but the v0.1 schema did not check it.
+- **Breaking**: When the asset of a layout item is a group that also has `spatial:transform` or `spatial:shape`, the value on the group must be equal to the value on the layout item.
 
 #### Reserved names
 
